@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f7648" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="New Ibex Academy" />
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
+  <link id="dynamicManifest" rel="manifest" href="" />
+  <title>ኒው አይቤክስ የእግር ኳስ አካዳሚ | New Ibex Football Academy</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --surface-alt: #f8faf9;
+      --text: #102018;
+      --muted: #52665c;
+      --primary: #0f7648;
+      --primary-dark: #0a5332;
+      --primary-soft: #e6f4ed;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --info: #1d4ed8;
+      --info-soft: #dbeafe;
+      --border: #dce5e0;
+      --shadow: 0 8px 24px rgba(16, 32, 24, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark-mode {
+      --bg: #0c1511;
+      --surface: #14221b;
+      --surface-alt: #1b2d24;
+      --text: #eef5f1;
+      --muted: #9eb3a8;
+      --primary: #18a567;
+      --primary-dark: #107a4b;
+      --primary-soft: rgba(24, 165, 103, 0.16);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.18);
+      --border: #263b30;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Login Screen */
+    .login-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #094228 0%, #0f7648 58%, #16a365 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      color: #102018;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .login-brand { display: flex; align-items: center; gap: 12px; }
+
+    .crest-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 3px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .crest-wrap svg, .crest-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .login-title { margin: 0; font-size: 1.1rem; font-weight: 800; }
+    .login-sub { margin: 2px 0 0; font-size: 0.78rem; color: #52665c; }
+
+    .demo-box {
+      background: #f8faf9;
+      border: 1px dashed #dce5e0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+
+    .demo-title { font-size: 0.78rem; font-weight: 700; color: #52665c; margin-bottom: 8px; }
+    .demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .demo-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid #dce5e0;
+      background: #fff;
+      color: #102018;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .demo-btn:hover { border-color: #0f7648; background: #e6f4ed; }
+
+    /* App Header */
+    header.app-header {
+      background: linear-gradient(135deg, #094228 0%, #0f7648 65%, #16a365 100%);
+      color: #fff;
+      padding: 12px 20px;
+      box-shadow: 0 4px 18px rgba(9, 66, 40, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: 0.76rem; opacity: 0.92; }
+
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active { background: #fff; color: #0a5332; }
+
+    select.header-select, .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    select.header-select option { color: #102018; background: #fff; }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .logout-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.2);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover { background: rgba(185, 28, 28, 0.85); }
+
+    /* Navigation Tabs */
+    nav.tabs {
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Layout & Cards */
+    main.container { max-width: 1280px; margin: 14px auto 40px; padding: 0 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    @media (max-width: 980px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .grid-2, .grid-4, .demo-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-gap { margin-top: 16px; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { margin: 0; font-size: 0.96rem; font-weight: 800; }
+    .kpi-value { font-size: 1.45rem; font-weight: 800; margin: 4px 0 2px; color: var(--primary); }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .kpi-sub { font-size: 0.74rem; color: var(--muted); }
+
+    /* Forms & Buttons */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 5px 9px; font-size: 0.75rem; border-radius: 8px; }
+
+    /* Tables & Badges */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: var(--surface-alt); color: var(--muted); font-weight: 700; font-size: 0.75rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .b-green { background: var(--primary-soft); color: var(--primary); }
+    .b-amber { background: var(--accent-soft); color: var(--accent); }
+    .b-red { background: var(--danger-soft); color: var(--danger); }
+    .b-blue { background: var(--info-soft); color: var(--info); }
+
+    /* Player Cards */
+    .player-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .player-header-row { display: flex; align-items: center; gap: 10px; }
+
+    .avatar-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f7648, #189a5e);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    .id-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      background: #102018;
+      color: #a7f3d0;
+      padding: 4px 8px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      font-size: 0.72rem;
+    }
+
+    .stat-box strong { display: block; font-size: 0.84rem; color: var(--primary); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 20, 15, 0.72);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .id-card-visual {
+      background: linear-gradient(135deg, #083b24 0%, #0f7648 60%, #15945b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .id-card-grid {
+      display: grid;
+      grid-template-columns: 84px 1fr 86px;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .id-card-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+
+    .id-photo-box {
+      width: 82px;
+      height: 92px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      overflow: hidden;
+    }
+
+    .id-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 10px;
+      width: 84px;
+      height: 84px;
+      display: grid;
+      place-items: center;
+    }
+
+    .alert-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+
+    .alert-item.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+    .alert-item.info { border-left-color: var(--info); background: var(--info-soft); }
+
+    .lineup-pitch {
+      background: linear-gradient(180deg, #1b7a48 0%, #146339 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .lineup-row {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+    }
+
+    .lineup-row:last-child { border-bottom: none; }
+
+    .spot {
+      background: rgba(16, 32, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      min-width: 108px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #102018;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 70;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hidden { display: none !important; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #idCardModal, #idCardModal * { visibility: visible; }
+      #idCardModal { position: fixed; inset: 0; background: #fff; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <section id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="login-top">
+        <div class="login-brand">
+          <div class="crest-wrap" id="loginCrestSlot"></div>
+          <div>
+            <h1 class="login-title" id="loginAcademyName">ኒው አይቤክስ የእግር ኳስ አካዳሚ</h1>
+            <p class="login-sub">New Ibex Football Club & Academy • ESTED 2024</p>
+          </div>
+        </div>
+        <div class="pill-group" style="background:#e6f4ed;">
+          <button type="button" class="pill-btn active" id="loginLangAm" style="color:#0a5332;" onclick="setLang('am')">አማ</button>
+          <button type="button" class="pill-btn" id="loginLangEn" style="color:#0a5332;" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <label class="field">
+            <span id="lblLoginId">ስልክ ቁጥር ወይም ኢሜይል</span>
+            <input type="text" id="loginIdentifier" required placeholder="+251911000001 / admin@newibex.et" />
+          </label>
+          <label class="field">
+            <span id="lblLoginPass">የይለፍ ቃል / ፒን (PIN)</span>
+            <input type="password" id="loginPassword" required placeholder="1234" />
+          </label>
+          <div id="loginError" class="badge b-red hidden" style="text-align:center; padding:6px;"></div>
+          <button type="submit" class="btn btn-primary" id="btnLoginSubmit" style="width:100%; padding:10px;">
+            ግባ (Sign In)
+          </button>
+        </div>
+      </form>
+
+      <div class="demo-box">
+        <div class="demo-title" id="demoTitle">ፈጣን የናሙና መለያዎች (PIN: 1234):</div>
+        <div class="demo-grid">
+          <button type="button" class="demo-btn" onclick="quickDemoLogin('admin')">🛡️ አስተዳዳሪ<br><small>Admin</small></button>
+          <button type="button" class="demo-btn" onclick="quickDemoLogin('coach')">📋 አሰልጣኝ<br><small>Coach</small></button>
+          <button type="button" class="demo-btn" onclick="quickDemoLogin('parent')">👨‍👩‍👦 ወላጅ/ተጫዋች<br><small>Parent</small></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION -->
+  <div id="appShell" class="hidden">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="crest-wrap" id="headerCrestSlot"></div>
+          <div>
+            <h1 id="headerAcademyName">ኒው አይቤክስ የእግር ኳስ አካዳሚ</h1>
+            <p id="headerSubtitle">New Ibex Football Club & Academy • Digital ID, Training, Match & Finance</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <span class="user-chip" id="currentUserBadge">👤 User</span>
+
+          <button type="button" class="icon-btn" onclick="openNotificationsModal()" title="Notifications">
+            🔔 <span id="notifCountBadge">0</span>
+          </button>
+
+          <button type="button" class="icon-btn" onclick="flushOfflineQueue()" id="syncQueueBtn" title="Offline Sync Queue">
+            🔄 <span id="queueCountBadge">0</span>
+          </button>
+
+          <select id="branchFilter" class="header-select" onchange="state.branch = this.value; renderAll();">
+            <option value="ALL">ሁሉም ቅርንጫፎች (All)</option>
+          </select>
+
+          <button type="button" class="icon-btn" onclick="toggleTheme()" title="Theme">☀️/🌙</button>
+
+          <div class="pill-group">
+            <button type="button" class="pill-btn active" id="langAm" onclick="setLang('am')">አማ</button>
+            <button type="button" class="pill-btn" id="langEn" onclick="setLang('en')">EN</button>
+          </div>
+
+          <button type="button" class="logout-btn" id="btnLogout" onclick="logout()">ውጣ</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabBar">
+      <button type="button" class="tab-btn active" data-tab="dashboard" onclick="openTab('dashboard')">📊 ዳሽቦርድ</button>
+      <button type="button" class="tab-btn" data-tab="players" onclick="openTab('players')">🪪 ተጫዋቾች & ዲጂታል ID</button>
+      <button type="button" class="tab-btn" data-tab="schedule" onclick="openTab('schedule')">📅 መርሃ ግብር & መገኘት</button>
+      <button type="button" class="tab-btn" data-tab="payments" onclick="openTab('payments')">💳 ክፍያ & ደረሰኝ</button>
+      <button type="button" class="tab-btn" data-tab="development" onclick="openTab('development')">🎯 ልማት & ልምምድ</button>
+      <button type="button" class="tab-btn" data-tab="matches" onclick="openTab('matches')">🏆 ጨዋታ & ውድድር</button>
+      <button type="button" class="tab-btn" data-tab="community" onclick="openTab('community')">👨‍👩‍👦 ወላጆች & ፈቃድ</button>
+      <button type="button" class="tab-btn" data-tab="settings" id="settingsTabBtn" onclick="openTab('settings')">⚙️ አካዳሚ ማስተካከያ</button>
+    </nav>
+
+    <main class="container">
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel">
+        <div class="grid-4" id="kpiGrid"></div>
+
+        <div class="grid-2 section-gap">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🚨 ብልህ ማንቂያዎች (Smart Alerts)</h2>
+              <span class="badge b-amber" id="alertCountBadge">0</span>
+            </div>
+            <div id="smartAlertsList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📢 የአካዳሚ ማስታወቂያዎች (Announcements)</h2>
+            </div>
+            <form onsubmit="addAnnouncement(event)" class="staff-only">
+              <div class="form-grid">
+                <label class="field">
+                  <span>ርዕስ (Title)</span>
+                  <input type="text" id="annTitle" required placeholder="የቅዳሜ ልምምድ ለውጥ" />
+                </label>
+                <label class="field">
+                  <span>ዒላማ (Target)</span>
+                  <select id="annTarget">
+                    <option value="All">ሁሉም (All)</option>
+                    <option value="U-10">U-10</option>
+                    <option value="U-13">U-13</option>
+                    <option value="U-15">U-15</option>
+                    <option value="U-17">U-17</option>
+                  </select>
+                </label>
+                <label class="field" style="grid-column: 1 / -1;">
+                  <span>መልዕክት (Message)</span>
+                  <input type="text" id="annBody" required placeholder="ልምምድ 8:30 በቦሌ ሜዳ ይጀምራል።" />
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ ማስታወቂያ ልክ</button>
+            </form>
+            <div id="announcementsList" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PLAYERS & DIGITAL ID -->
+      <section id="tab-players" class="tab-panel hidden">
+        <div class="card staff-only">
+          <div class="card-header">
+            <h2 class="card-title">📲 የሜዳ መግቢያ ዲጂታል ID / QR ማረጋገጫ (Gate Check-In)</h2>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCameraScanner()" id="camScanBtn">📷 ካሜራ QR ስካን</button>
+          </div>
+          <div id="cameraScannerBox" class="hidden" style="margin-bottom:12px; padding:10px; border:1px dashed var(--primary); border-radius:12px;">
+            <video id="qrVideo" autoplay playsinline style="width:100%; max-height:240px; border-radius:10px; background:#000;"></video>
+            <div style="font-size:0.76rem; color:var(--muted); margin-top:6px;" id="camStatusText">Camera scanner ready...</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+            <label class="field" style="min-width:220px; flex:1;">
+              <span>የመታወቂያ ቁጥር አስገባ (Enter Player ID)</span>
+              <input type="text" id="gateIdInput" placeholder="ለምሳሌ: NIB-101" />
+            </label>
+            <button type="button" class="btn btn-secondary" onclick="verifyGateId(false)">🔍 አረጋግጥ</button>
+            <button type="button" class="btn btn-primary" onclick="verifyGateId(true)">✅ አረጋግጥ & መገኘት መዝግብ</button>
+          </div>
+          <div id="gateResultBox" class="hidden" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card section-gap admin-only">
+          <div class="card-header">
+            <h2 class="card-title">➕ አዲስ ተጫዋች መመዝገቢያ (Register Player & Generate Digital ID)</h2>
+          </div>
+          <form onsubmit="addPlayer(event)">
+            <div class="form-grid">
+              <label class="field">
+                <span>ሙሉ ስም (Full Name)</span>
+                <input type="text" id="pName" required placeholder="ዳዊት ተስፋዬ" />
+              </label>
+              <label class="field">
+                <span>የትውልድ ቀን (Birth Date)</span>
+                <input type="date" id="pDob" value="2013-05-14" required />
+              </label>
+              <label class="field">
+                <span>የዕድሜ ምድብ (Age Group)</span>
+                <select id="pAgeGroup">
+                  <option value="U-10">U-10</option>
+                  <option value="U-13" selected>U-13</option>
+                  <option value="U-15">U-15</option>
+                  <option value="U-17">U-17</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>ቦታ (Position)</span>
+                <select id="pPos">
+                  <option value="FW">አጥቂ (FW)</option>
+                  <option value="MF">አማካይ (MF)</option>
+                  <option value="DF">ተከላካይ (DF)</option>
+                  <option value="GK">ግብ ጠባቂ (GK)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>ቅርንጫፍ (Branch)</span>
+                <select id="pBranch"></select>
+              </label>
+              <label class="field">
+                <span>የወላጅ ስልክ (Parent Phone)</span>
+                <input type="text" id="pPhone" required placeholder="+251911456789" />
+              </label>
+              <label class="field">
+                <span>የደም ቡድን & ህክምና (Blood & Medical)</span>
+                <input type="text" id="pMed" placeholder="O+ • Fit / ጤናማ" />
+              </label>
+              <label class="field">
+                <span>የተጫዋች ፎቶ (Photo)</span>
+                <input type="file" id="pPhoto" accept="image/*" />
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">ተጫዋች መዝግብ & ዲጂታል ID ስጥ</button>
+          </form>
+        </div>
+
+        <div class="card section-gap">
+          <div class="card-header">
+            <h2 class="card-title">🪪 የተጫዋቾች ዲጂታል መታወቂያ ካርዶች & ስታቲስቲክስ</h2>
+            <input type="text" id="playerSearch" oninput="renderPlayers()" placeholder="በስም ወይም በID ፈልግ..." style="max-width:240px;" />
+          </div>
+          <div class="grid-3" id="playerCardsGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SCHEDULE & ATTENDANCE -->
+      <section id="tab-schedule" class="tab-panel hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📅 የልምምድ እና የጨዋታ መርሃ ግብር (Schedule)</h2>
+            </div>
+            <form onsubmit="addSchedule(event)" class="staff-only">
+              <div class="form-grid">
+                <label class="field">
+                  <span>ርዕስ (Title)</span>
+                  <input type="text" id="schTitle" required placeholder="U-13 Tactical & Passing" />
+                </label>
+                <label class="field">
+                  <span>ቡድን (Team)</span>
+                  <select id="schTeam">
+                    <option value="U-10">U-10</option>
+                    <option value="U-13" selected>U-13</option>
+                    <option value="U-15">U-15</option>
+                    <option value="U-17">U-17</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>ቀን እና ሰዓት (Time)</span>
+                  <input type="text" id="schTime" required placeholder="Sat 08:30 AM" />
+                </label>
+                <label class="field">
+                  <span>ቅርንጫፍ (Pitch)</span>
+                  <select id="schBranch"></select>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ መርሃ ግብር ጨምር</button>
+            </form>
+            <div class="table-wrap" style="margin-top:12px;">
+              <table>
+                <thead><tr><th>ርዕስ</th><th>ቡድን</th><th>ሰዓት</th><th>ሜዳ</th></tr></thead>
+                <tbody id="scheduleTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">✅ የመገኘት ክትትል (Attendance)</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ተጫዋች</th><th>ቡድን</th><th>መጠን</th><th class="staff-only">ምዝገባ</th></tr></thead>
+                <tbody id="attendanceTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PAYMENTS & RECEIPTS -->
+      <section id="tab-payments" class="tab-panel hidden">
+        <div class="grid-4" id="financeSummaryGrid"></div>
+
+        <div class="card section-gap admin-only">
+          <div class="card-header">
+            <h2 class="card-title">💳 ክፍያ መመዝገቢያ (Record Payment & Receipt)</h2>
+          </div>
+          <form onsubmit="addPayment(event)">
+            <div class="form-grid">
+              <label class="field">
+                <span>ተጫዋች (Player)</span>
+                <select id="payPlayer"></select>
+              </label>
+              <label class="field">
+                <span>ዓይነት (Type)</span>
+                <select id="payType">
+                  <option value="Monthly Fee">ወርሃዊ ክፍያ (Monthly)</option>
+                  <option value="Registration & Kit">ምዝገባ & ትጥቅ (Reg + Kit)</option>
+                  <option value="Sibling Discount (-20%)">የወንድም/እህት ቅናሽ (-20%)</option>
+                  <option value="Scholarship">ስኮላርሺፕ (Scholarship)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>መጠን (ETB)</span>
+                <input type="number" id="payAmount" value="1500" min="0" required />
+              </label>
+              <label class="field">
+                <span>ዘዴ (Method)</span>
+                <select id="payMethod">
+                  <option value="Telebirr">ቴሌብር (Telebirr)</option>
+                  <option value="CBE / Bank">ባንክ (CBE / Bank)</option>
+                  <option value="Cash">ጥሬ ገንዘብ (Cash)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>የክፍያ ማጣቀሻ (Ref)</span>
+                <input type="text" id="payRef" placeholder="TXN-982341" />
+              </label>
+              <label class="field">
+                <span>ሁኔታ (Status)</span>
+                <select id="payStatus">
+                  <option value="Paid">ተከፍሏል (Paid)</option>
+                  <option value="Pending">በመጠባበቅ ላይ (Pending)</option>
+                  <option value="Overdue">ያለፈበት (Overdue)</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">ክፍያ መዝግብ & ደረሰኝ አውጣ</button>
+          </form>
+        </div>
+
+        <div class="card section-gap">
+          <div class="card-header">
+            <h2 class="card-title">🧾 የክፍያ መዝገብ እና ደረሰኞች (Payment Ledger)</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ደረሰኝ #</th><th>ተጫዋች</th><th>ዓይነት</th><th>መጠን</th><th>ዘዴ / Ref</th><th>ሁኔታ</th><th>ደረሰኝ</th></tr>
+              </thead>
+              <tbody id="paymentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: DEVELOPMENT & DRILLS -->
+      <section id="tab-development" class="tab-panel hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🎯 የግለሰብ የእድገት ዕቅድ (IDP)</h2>
+            </div>
+            <form onsubmit="addIdp(event)" class="staff-only">
+              <div class="form-grid">
+                <label class="field">
+                  <span>ተጫዋች (Player)</span>
+                  <select id="idpPlayer"></select>
+                </label>
+                <label class="field">
+                  <span>ዋና ግብ (Focus Goal)</span>
+                  <input type="text" id="idpGoal" required placeholder="Weak-foot passing & 1v1 shielding" />
+                </label>
+                <label class="field">
+                  <span>እድገት (%)</span>
+                  <input type="number" id="idpProgress" value="75" min="0" max="100" required />
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">IDP አስቀምጥ</button>
+            </form>
+            <div id="idpList" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🏋️ የልምምድ ክፍለ-ጊዜ ባንክ (Drill Bank)</h2>
+            </div>
+            <form onsubmit="addDrill(event)" class="staff-only">
+              <div class="form-grid">
+                <label class="field">
+                  <span>ልምምድ (Drill)</span>
+                  <input type="text" id="drillName" required placeholder="4v2 Rondo High Tempo" />
+                </label>
+                <label class="field">
+                  <span>ደቂቃ (Mins)</span>
+                  <input type="number" id="drillMins" value="20" min="5" required />
+                </label>
+                <label class="field">
+                  <span>ትኩረት (Focus)</span>
+                  <input type="text" id="drillFocus" required placeholder="First touch & quick passing" />
+                </label>
+              </div>
+              <button type="submit" class="btn btn-secondary btn-sm">+ ልምምድ ጨምር</button>
+            </form>
+            <ul id="drillList" style="padding-left:18px; margin-top:12px; font-size:0.84rem;"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: MATCHES & LINEUP -->
+      <section id="tab-matches" class="tab-panel hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">⚡ ቀጥታ የጨዋታ መዝገብ (Live Match Ticker)</h2>
+              <span class="badge b-green" id="liveScoreBadge">NEW IBEX 2 - 1 Bole United</span>
+            </div>
+            <form onsubmit="addMatchEvent(event)" class="staff-only">
+              <div class="form-grid">
+                <label class="field">
+                  <span>ደቂቃ (Min)</span>
+                  <input type="number" id="evMin" value="41" min="1" max="120" required />
+                </label>
+                <label class="field">
+                  <span>ክስተት (Event)</span>
+                  <select id="evType">
+                    <option value="Goal (New Ibex)">ጎል — ኒው አይቤክስ (Goal)</option>
+                    <option value="Goal (Opponent)">ጎል — ተጋጣሚ (Opp. Goal)</option>
+                    <option value="Yellow Card">ቢጫ ካርድ (Yellow Card)</option>
+                    <option value="Substitution">ቅያሬ (Substitution)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>ዝርዝር (Player / Note)</span>
+                  <input type="text" id="evDetail" required placeholder="ዳዊት ተስፋዬ — Assist by ሄኖክ" />
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ ክስተት መዝግብ</button>
+            </form>
+            <div id="matchEventsList" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📋 የመጀመሪያ አሰላለፍ (Starting XI — 4-3-3)</h2>
+            </div>
+            <div class="lineup-pitch">
+              <div class="lineup-row"><div class="spot">LW • ሄኖክ</div><div class="spot">ST • ዳዊት</div><div class="spot">RW • ሳሙኤል</div></div>
+              <div class="lineup-row"><div class="spot">CM • ናትናኤል</div><div class="spot">CDM • ዮናስ</div><div class="spot">CM • ኤልያስ</div></div>
+              <div class="lineup-row"><div class="spot">LB • ቢኒያም</div><div class="spot">CB • ታሪኩ</div><div class="spot">CB • ሚኪያስ</div><div class="spot">RB • ፍቃዱ</div></div>
+              <div class="lineup-row"><div class="spot">GK • አቤል</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: PARENTS & CONSENT -->
+      <section id="tab-community" class="tab-panel hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🤝 የወላጅ-አሰልጣኝ የውይይት ቀጠሮ (1-on-1 Meeting)</h2>
+            </div>
+            <form onsubmit="addMeeting(event)">
+              <div class="form-grid">
+                <label class="field">
+                  <span>የወላጅ ስም (Parent)</span>
+                  <input type="text" id="mtgParent" required placeholder="አቶ ተስፋዬ" />
+                </label>
+                <label class="field">
+                  <span>ቀን / ሰዓት (Slot)</span>
+                  <input type="text" id="mtgSlot" required placeholder="Wed 04:30 PM" />
+                </label>
+                <label class="field">
+                  <span>ርዕስ (Topic)</span>
+                  <input type="text" id="mtgTopic" required placeholder="Player progress & school balance" />
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">ቀጠሮ ያዝ</button>
+            </form>
+            <ul id="meetingList" style="padding-left:18px; margin-top:12px; font-size:0.84rem;"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📜 የወላጅ ፈቃድ እና ደህንነት (Consent & Safeguarding)</h2>
+            </div>
+            <p style="margin:0 0 10px; font-size:0.84rem; color:var(--muted);">
+              የህጻናት ደህንነት፣ የህክምና ድንገተኛ ፈቃድ እና የአካዳሚ ስነ-ምግባር መመሪያ።
+            </p>
+            <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:700; cursor:pointer;">
+              <input type="checkbox" id="consentCheck" checked onchange="logAudit('Parent digital consent updated')" style="width:auto;" />
+              <span>የወላጅ ፈቃድ እና የአካዳሚ ህግ ተቀብያለሁ (Accept Parent Consent)</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: ACADEMY SETTINGS, USERS & CLOUD DB (ADMIN ONLY) -->
+      <section id="tab-settings" class="tab-panel hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">⚙️ የአካዳሚ፣ የሎጎ እና የክላውድ ዳታቤዝ ቅንብር</h2>
+            </div>
+            <form onsubmit="saveAcademySettings(event)">
+              <div class="form-grid">
+                <label class="field">
+                  <span>የአካዳሚ ስም (አማርኛ)</span>
+                  <input type="text" id="setNameAm" required />
+                </label>
+                <label class="field">
+                  <span>Academy Name (English)</span>
+                  <input type="text" id="setNameEn" required />
+                </label>
+                <label class="field">
+                  <span>የሎጎ ምልክት (Crest Text)</span>
+                  <input type="text" id="setCrest" maxlength="10" required />
+                </label>
+                <label class="field">
+                  <span>የሎጎ ምስል ጫን (Upload Crest Image)</span>
+                  <input type="file" id="setLogoFile" accept="image/*" onchange="handleLogoUpload(this)" />
+                </label>
+                <label class="field">
+                  <span>ቅርንጫፎች (Comma-separated)</span>
+                  <input type="text" id="setBranches" required />
+                </label>
+                <label class="field">
+                  <span>Cloud DB Provider</span>
+                  <select id="setCloudProvider">
+                    <option value="local">Local Storage Only (Offline)</option>
+                    <option value="supabase">Supabase Ready</option>
+                    <option value="firebase">Firebase Ready</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Project URL / Endpoint</span>
+                  <input type="text" id="setCloudUrl" placeholder="https://xyz.supabase.co" />
+                </label>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary btn-sm">ቅንብሮችን አስቀምጥ</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="resetDefaultCrest()">🛡️ መደበኛውን ሎጎ መልስ</button>
+              </div>
+            </form>
+
+            <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportJSON()">⬇️ Export JSON</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearDemoData()">🧹 የናሙና መረጃ አጽዳ</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">👥 የተጠቃሚ መለያዎች & ፒን አስተዳደር (Users & PINs)</h2>
+            </div>
+            <form onsubmit="addUserAccount(event)">
+              <div class="form-grid">
+                <label class="field">
+                  <span>ስም (Name)</span>
+                  <input type="text" id="usrName" required placeholder="አሰልጣኝ ሰላም" />
+                </label>
+                <label class="field">
+                  <span>ኢሜይል / ስልክ</span>
+                  <input type="text" id="usrEmail" required placeholder="selam@newibex.et" />
+                </label>
+                <label class="field">
+                  <span>ሚና (Role)</span>
+                  <select id="usrRole">
+                    <option value="coach">Coach (አሰልጣኝ)</option>
+                    <option value="parent">Parent (ወላጅ)</option>
+                    <option value="admin">Admin (አስተዳዳሪ)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>የተያያዘ ተጫዋች (Linked Player)</span>
+                  <select id="usrLinkedPlayer"></select>
+                </label>
+                <label class="field">
+                  <span>ፒን (PIN)</span>
+                  <input type="text" id="usrPin" value="1234" required />
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ መለያ ፍጠር</button>
+            </form>
+            <div id="userAccountsList" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="card section-gap">
+          <div class="card-header">
+            <h2 class="card-title">🧾 የኦዲት ሎግ (Activity & Audit Log)</h2>
+          </div>
+          <ul id="auditList" style="padding-left:18px; margin:0; font-size:0.8rem; max-height:200px; overflow-y:auto;"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="idCardModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div id="modalContent"></div>
+      <div class="no-print" style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="copyModalBtn" onclick="copyModalSummary()">📋 Copy</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Print / PDF</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal()">ዝጋ (Close)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "new_ibex_academy_complete_v4";
+    let lastModalText = "";
+    let scannerStream = null;
+    let scannerTimer = null;
+    let activeManifestUrl = "";
+
+    // NEW IBEX FOOTBALL CLUB (ESTED 2024) Shield Crest SVG
+    const NEW_IBEX_CREST_SVG = `
+      <svg viewBox="0 0 120 130" width="48" height="50" aria-label="NEW IBEX FOOTBALL CLUB">
+        <path d="M22 18 Q60 6 98 18 L92 78 Q60 112 60 118 Q60 112 28 78 Z" fill="#131917" stroke="#131917" stroke-width="3"/>
+        <path d="M27 22 Q60 12 93 22 L88 75 Q60 105 60 111 Q60 105 32 75 Z" fill="#ffffff"/>
+        <path d="M31 25 Q60 16 89 25 L84 73 Q60 99 60 104 Q60 99 36 73 Z" fill="none" stroke="#d91e36" stroke-width="3.2"/>
+        <circle cx="60" cy="44" r="17" fill="#ffffff" stroke="#131917" stroke-width="2.6"/>
+        <polygon points="60,36 65,41 63,48 57,48 55,41" fill="#131917"/>
+        <line x1="60" y1="36" x2="60" y2="27" stroke="#131917" stroke-width="1.8"/>
+        <line x1="65" y1="41" x2="75" y2="38" stroke="#131917" stroke-width="1.8"/>
+        <line x1="63" y1="48" x2="70" y2="57" stroke="#131917" stroke-width="1.8"/>
+        <line x1="57" y1="48" x2="50" y2="57" stroke="#131917" stroke-width="1.8"/>
+        <line x1="55" y1="41" x2="45" y2="38" stroke="#131917" stroke-width="1.8"/>
+        <path d="M34 73 Q60 96 86 73 L60 103 Z" fill="#18201d"/>
+        <polygon points="10,56 26,53 26,75 10,78 16,67" fill="#18201d"/>
+        <polygon points="110,56 94,53 94,75 110,78 104,67" fill="#18201d"/>
+        <rect x="22" y="50" width="76" height="22" rx="3" fill="#ffffff" stroke="#131917" stroke-width="2"/>
+        <text x="60" y="65" text-anchor="middle" font-size="11.5" font-weight="900" fill="#131917" letter-spacing="0.8">NEW IBEX</text>
+        <text x="60" y="81" text-anchor="middle" font-size="6.2" font-weight="800" fill="#ffffff" letter-spacing="0.9">ESTED 2024</text>
+        <text x="60" y="90" text-anchor="middle" font-size="6.4" font-weight="800" fill="#ffffff" letter-spacing="0.6">FOOTBALL CLUB</text>
+        <text x="60" y="99" text-anchor="middle" font-size="6.5" fill="#ffffff">★ ★ ★</text>
+      </svg>
+    `;
+
+    const DEFAULT_USERS = [
+      { id: "u-admin", name: "አስተዳዳሪ (Admin)", role: "admin", email: "admin@newibex.et", phone: "+251911000001", pin: "1234", active: true, linkedPlayerId: "" },
+      { id: "u-coach", name: "አሰልጣኝ ዮናስ (Coach)", role: "coach", email: "coach@newibex.et", phone: "+251911000002", pin: "1234", active: true, linkedPlayerId: "" },
+      { id: "u-parent", name: "ወላጅ ተስፋዬ (Parent)", role: "parent", email: "parent@newibex.et", phone: "+251911000003", pin: "1234", active: true, linkedPlayerId: "NIB-101" }
+    ];
+
+    const defaultState = {
+      lang: "am",
+      dark: false,
+      branch: "ALL",
+      currentUser: null,
+      users: structuredClone(DEFAULT_USERS),
+      offlineQueue: [],
+      notifications: [
+        { id: "N1", text: "Welcome to New Ibex Football Club & Academy portal.", read: false }
+      ],
+      academy: {
+        nameAm: "ኒው አይቤክስ የእግር ኳስ አካዳሚ",
+        nameEn: "New Ibex Football Academy",
+        crest: "NEW IBEX",
+        customLogoData: "",
+        branches: ["Bole Pitch", "CMC Pitch"],
+        cloudProvider: "local",
+        cloudUrl: ""
+      },
+      players: [
+        {
+          id: "NIB-101",
+          name: "ዳዊት ተስፋዬ (Dawit Tesfaye)",
+          dob: "2013-05-14",
+          ageGroup: "U-13",
+          pos: "FW",
+          branch: "Bole Pitch",
+          phone: "+251911456789",
+          med: "O+ • Fit / ጤናማ",
+          photo: "",
+          attendancePct: 95,
+          consecutiveAbsences: 0,
+          rating: 8.6,
+          goals: 7,
+          assists: 4,
+          matches: 6
+        },
+        {
+          id: "NIB-102",
+          name: "ሄኖክ በቀለ (Henok Bekele)",
+          dob: "2013-08-22",
+          ageGroup: "U-13",
+          pos: "MF",
+          branch: "Bole Pitch",
+          phone: "+251912334455",
+          med: "A+ • Fit / ጤናማ",
+          photo: "",
+          attendancePct: 76,
+          consecutiveAbsences: 3,
+          rating: 8.1,
+          goals: 4,
+          assists: 6,
+          matches: 5
+        },
+        {
+          id: "NIB-103",
+          name: "ናትናኤል አበበ (Natnael Abebe)",
+          dob: "2011-02-10",
+          ageGroup: "U-15",
+          pos: "DF",
+          branch: "CMC Pitch",
+          phone: "+251913998877",
+          med: "B+ • Knee rest / እረፍት",
+          photo: "",
+          attendancePct: 88,
+          consecutiveAbsences: 1,
+          rating: 7.9,
+          goals: 1,
+          assists: 2,
+          matches: 6
+        }
+      ],
+      schedules: [
+        { title: "U-13 Tactical & Passing", team: "U-13", time: "Sat 08:30 AM", branch: "Bole Pitch" },
+        { title: "U-15 Pressing & Build-up", team: "U-15", time: "Sat 10:30 AM", branch: "CMC Pitch" }
+      ],
+      payments: [
+        { id: "RCP-5001", playerId: "NIB-101", playerName: "ዳዊት ተስፋዬ (Dawit Tesfaye)", type: "Monthly Fee", amount: 1500, method: "Telebirr", ref: "TXN-849201", status: "Paid" },
+        { id: "RCP-5002", playerId: "NIB-102", playerName: "ሄኖክ በቀለ (Henok Bekele)", type: "Monthly Fee", amount: 1500, method: "CBE / Bank", ref: "FT-22019", status: "Overdue" },
+        { id: "RCP-5003", playerId: "NIB-103", playerName: "ናትናኤል አበበ (Natnael Abebe)", type: "Sibling Discount (-20%)", amount: 1200, method: "Cash", ref: "", status: "Pending" }
+      ],
+      idps: [
+        { playerId: "NIB-101", playerName: "ዳዊት ተስፋዬ (Dawit Tesfaye)", goal: "Left-foot shooting & box movement", progress: 75 }
+      ],
+      drills: [
+        { name: "4v2 Rondo High Tempo", mins: 20, focus: "First touch & quick passing" },
+        { name: "1v1 Attacking Channel", mins: 25, focus: "Feint & shot on target" }
+      ],
+      matchScore: { home: 2, away: 1, opponent: "Bole United" },
+      matchEvents: [
+        { min: 14, type: "Goal (New Ibex)", detail: "ዳዊት ተስፋዬ — Low finish inside box" },
+        { min: 34, type: "Goal (New Ibex)", detail: "ሄኖክ በቀለ — Free kick" }
+      ],
+      meetings: [
+        { parent: "አቶ ተስፋዬ", slot: "Wed 04:30 PM", topic: "U-13 progression & school balance" }
+      ],
+      announcements: [
+        { title: "የቅዳሜ ልምምድ መርሃ ግብር", target: "All", body: "ተጫዋቾች ከልምምድ 15 ደቂቃ ቀድመው በሙሉ ትጥቅ ይገኙ።" }
+      ],
+      auditLog: ["System initialized for New Ibex Football Club & Academy."]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          academy: { ...structuredClone(defaultState.academy), ...(parsed.academy || {}) }
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function crestMarkup(sizePx = 48) {
+      if (state.academy.customLogoData) {
+        return `<img src="${state.academy.customLogoData}" alt="${state.academy.nameEn}" style="width:${sizePx}px;height:${sizePx}px;object-fit:contain;" />`;
+      }
+      return NEW_IBEX_CREST_SVG;
+    }
+
+    function getActiveIconDataUrl() {
+      if (state.academy.customLogoData) {
+        return state.academy.customLogoData;
+      }
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(NEW_IBEX_CREST_SVG);
+    }
+
+    function syncAppIconAndManifest() {
+      const iconUrl = getActiveIconDataUrl();
+      const fav = document.getElementById("dynamicFavicon");
+      const apple = document.getElementById("dynamicAppleIcon");
+      const manifestLink = document.getElementById("dynamicManifest");
+
+      if (fav) fav.href = iconUrl;
+      if (apple) apple.href = iconUrl;
+
+      const manifestObj = {
+        name: state.academy.nameEn || "New Ibex Football Academy",
+        short_name: state.academy.crest || "NEW IBEX",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#094228",
+        theme_color: "#0f7648",
+        icons: [
+          {
+            src: iconUrl,
+            sizes: "192x192",
+            type: state.academy.customLogoData ? "image/png" : "image/svg+xml"
+          },
+          {
+            src: iconUrl,
+            sizes: "512x512",
+            type: state.academy.customLogoData ? "image/png" : "image/svg+xml"
+          }
+        ]
+      };
+
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      if (activeManifestUrl) URL.revokeObjectURL(activeManifestUrl);
+      activeManifestUrl = URL.createObjectURL(blob);
+      if (manifestLink) manifestLink.href = activeManifestUrl;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function pushNotification(text) {
+      state.notifications.unshift({ id: `N-${Date.now()}`, text, read: false });
+      if (state.notifications.length > 40) state.notifications.pop();
+    }
+
+    function queueIfOffline(actionName, payload) {
+      if (!navigator.onLine) {
+        state.offlineQueue.push({ actionName, payload, at: new Date().toISOString() });
+      }
+    }
+
+    function flushOfflineQueue() {
+      const count = state.offlineQueue.length;
+      if (count === 0) {
+        showToast(state.lang === "am" ? "የሚጠበቅ የኦፍላይን ለውጥ የለም" : "No pending offline changes");
+        return;
+      }
+      state.offlineQueue = [];
+      saveState();
+      logAudit(`Synced ${count} queued offline actions`);
+      renderTopBadges();
+      showToast(state.lang === "am" ? `${count} ለውጦች ተቀምጠዋል` : `Synced ${count} queued actions`);
+    }
+
+    function logAudit(msg) {
+      const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      state.auditLog.unshift(`[${t}] ${msg}`);
+      if (state.auditLog.length > 60) state.auditLog.pop();
+      saveState();
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      saveState();
+      syncUI();
+      if (state.currentUser) renderAll();
+    }
+
+    function toggleTheme() {
+      state.dark = !state.dark;
+      saveState();
+      syncUI();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const idVal = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+      const pinVal = document.getElementById("loginPassword").value.trim();
+      const acc = state.users.find(
+        (u) =>
+          u.active !== false &&
+          ((u.email && u.email.toLowerCase() === idVal) || (u.phone && u.phone.toLowerCase() === idVal)) &&
+          u.pin === pinVal
+      );
+      const err = document.getElementById("loginError");
+      if (!acc) {
+        err.textContent = state.lang === "am" ? "የተሳሳተ መረጃ ወይም ፒን! (PIN: 1234)" : "Invalid login or PIN! (Demo PIN: 1234)";
+        err.classList.remove("hidden");
+        return;
+      }
+      err.classList.add("hidden");
+      completeLogin(acc);
+    }
+
+    function quickDemoLogin(role) {
+      const acc = state.users.find((u) => u.role === role && u.active !== false) || DEFAULT_USERS[0];
+      completeLogin(acc);
+    }
+
+    function completeLogin(acc) {
+      state.currentUser = { ...acc };
+      saveState();
+      logAudit(`Signed in: ${acc.name}`);
+      syncUI();
+      renderAll();
+      showToast(state.lang === "am" ? `እንኳን ደህና መጡ፣ ${acc.name}` : `Welcome, ${acc.name}`);
+    }
+
+    function logout() {
+      stopCameraScanner();
+      if (state.currentUser) logAudit(`Signed out: ${state.currentUser.name}`);
+      state.currentUser = null;
+      saveState();
+      syncUI();
+    }
+
+    function syncUI() {
+      const isAm = state.lang === "am";
+      document.documentElement.lang = isAm ? "am" : "en";
+      document.body.classList.toggle("dark-mode", Boolean(state.dark));
+
+      syncAppIconAndManifest();
+
+      document.getElementById("loginCrestSlot").innerHTML = crestMarkup(48);
+      document.getElementById("headerCrestSlot").innerHTML = crestMarkup(48);
+      document.getElementById("loginAcademyName").textContent = isAm ? state.academy.nameAm : state.academy.nameEn;
+      document.getElementById("headerAcademyName").textContent = isAm ? state.academy.nameAm : state.academy.nameEn;
+
+      document.getElementById("loginLangAm").classList.toggle("active", isAm);
+      document.getElementById("loginLangEn").classList.toggle("active", !isAm);
+      document.getElementById("langAm").classList.toggle("active", isAm);
+      document.getElementById("langEn").classList.toggle("active", !isAm);
+
+      const loggedIn = Boolean(state.currentUser);
+      document.getElementById("loginView").classList.toggle("hidden", loggedIn);
+      document.getElementById("appShell").classList.toggle("hidden", !loggedIn);
+
+      if (!loggedIn) return;
+
+      const role = state.currentUser.role;
+      document.getElementById("currentUserBadge").textContent = `👤 ${state.currentUser.name}`;
+      document.querySelectorAll(".admin-only").forEach((el) => el.classList.toggle("hidden", role !== "admin"));
+      document.querySelectorAll(".staff-only").forEach((el) => el.classList.toggle("hidden", role === "parent"));
+      document.getElementById("settingsTabBtn").classList.toggle("hidden", role !== "admin");
+    }
+
+    function openTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("hidden", p.id !== `tab-${tabName}`));
+    }
+
+    function renderTopBadges() {
+      const unread = state.notifications.filter((n) => !n.read).length;
+      document.getElementById("notifCountBadge").textContent = unread;
+      document.getElementById("queueCountBadge").textContent = state.offlineQueue.length;
+    }
+
+    function openNotificationsModal() {
+      state.notifications.forEach((n) => (n.read = true));
+      saveState();
+      renderTopBadges();
+      lastModalText = state.notifications.map((n) => `• ${n.text}`).join("\n");
+      document.getElementById("modalContent").innerHTML = `
+        <h3 style="margin:0 0 10px;">🔔 ማሳወቂያዎች (Notifications)</h3>
+        ${state.notifications.map((n) => `<div class="alert-item info">${n.text}</div>`).join("")}
+      `;
+      document.getElementById("idCardModal").classList.remove("hidden");
+    }
+
+    function visiblePlayers() {
+      let list = state.players;
+      if (state.currentUser?.role === "parent" && state.currentUser.linkedPlayerId) {
+        list = list.filter((p) => p.id === state.currentUser.linkedPlayerId);
+      } else if (state.branch !== "ALL") {
+        list = list.filter((p) => p.branch === state.branch);
+      }
+      return list;
+    }
+
+    function initials(name) {
+      return (
+        name
+          .replace(/\(.*?\)/g, "")
+          .trim()
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((w) => w[0] || "")
+          .join("")
+          .toUpperCase() || "NI"
+      );
+    }
+
+    function makeQrSvg(codeText) {
+      const size = 11;
+      let hash = 0;
+      for (let i = 0; i < codeText.length; i++) hash = (hash * 31 + codeText.charCodeAt(i)) >>> 0;
+      let rects = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const isFinder = (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3);
+          const bit = ((hash >> ((r * size + c) % 24)) ^ (r * 7 + c * 13)) & 1;
+          if (isFinder || bit === 1) {
+            rects += `<rect x="${c * 6}" y="${r * 6}" width="5.4" height="5.4" fill="#102018"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 ${size * 6} ${size * 6}" width="72" height="72" aria-label="QR ${codeText}">${rects}</svg>`;
+    }
+
+    function openDigitalIdModal(playerId) {
+      const p = state.players.find((x) => x.id === playerId);
+      if (!p) return;
+      const latestPay = state.payments.find((pay) => pay.playerId === p.id);
+      const payStatus = latestPay ? latestPay.status : "Pending";
+      const avatarHtml = p.photo ? `<img src="${p.photo}" alt="${p.name}" />` : `<span>${initials(p.name)}</span>`;
+
+      lastModalText = `${state.academy.nameEn} | ID: ${p.id} | Player: ${p.name} | Group: ${p.ageGroup} (${p.pos}) | Branch: ${p.branch} | Fee: ${payStatus}`;
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="id-card-visual">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.25); padding-bottom:8px; gap:8px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="crest-wrap" style="width:44px;height:44px;">${crestMarkup(40)}</div>
+              <div>
+                <div style="font-weight:800; font-size:0.95rem;">${state.academy.nameAm}</div>
+                <div style="font-size:0.72rem; opacity:0.92;">${state.academy.nameEn} • OFFICIAL DIGITAL ID</div>
+              </div>
+            </div>
+            <div style="font-weight:800; background:rgba(255,255,255,0.2); padding:4px 10px; border-radius:8px; font-size:0.74rem;">${state.academy.crest}</div>
+          </div>
+
+          <div class="id-card-grid">
+            <div class="id-photo-box">${avatarHtml}</div>
+            <div style="font-size:0.8rem;">
+              <div style="font-size:1rem; font-weight:800; margin-bottom:3px;">${p.name}</div>
+              <div><strong>ID:</strong> ${p.id} • <strong>Group:</strong> ${p.ageGroup} (${p.pos})</div>
+              <div><strong>DOB:</strong> ${p.dob} • <strong>Branch:</strong> ${p.branch}</div>
+              <div><strong>Emergency:</strong> ${p.phone}</div>
+              <div><strong>Medical:</strong> ${p.med} • <strong>Fee:</strong> ${payStatus}</div>
+            </div>
+            <div class="qr-box">${makeQrSvg(`${p.id}|${p.ageGroup}|${p.branch}`)}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById("idCardModal").classList.remove("hidden");
+    }
+
+    function openEmergencyCard(playerId) {
+      const p = state.players.find((x) => x.id === playerId);
+      if (!p) return;
+      lastModalText = `EMERGENCY MEDICAL CARD — ${p.name} (${p.id}) | Group: ${p.ageGroup} | Medical: ${p.med} | Parent Phone: ${p.phone}`;
+      document.getElementById("modalContent").innerHTML = `
+        <div class="alert-item danger" style="margin:0;">
+          <h3 style="margin:0 0 8px;">🚑 የአስቸኳይ ጊዜ የህክምና እና ወላጅ መረጃ (Emergency Card)</h3>
+          <div style="font-size:0.86rem; display:grid; gap:6px;">
+            <div><strong>ተጫዋች (Player):</strong> ${p.name} (${p.id}) • ${p.ageGroup}</div>
+            <div><strong>የህክምና ሁኔታ (Medical / Blood):</strong> ${p.med}</div>
+            <div><strong>የወላጅ ስልክ (Emergency Call):</strong> <a href="tel:${p.phone}">${p.phone}</a></div>
+            <div><strong>ቅርንጫፍ (Pitch):</strong> ${p.branch}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById("idCardModal").classList.remove("hidden");
+    }
+
+    function openReceiptModal(rec) {
+      lastModalText = `${state.academy.nameEn} Receipt ${rec.id} | Player: ${rec.playerName} | Type: ${rec.type} | Amount: ${rec.amount} ETB | Status: ${rec.status} | Ref: ${rec.ref || "-"}`;
+      document.getElementById("modalContent").innerHTML = `
+        <div style="border:2px dashed var(--primary); border-radius:14px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="crest-wrap" style="width:38px;height:38px;">${crestMarkup(34)}</div>
+              <strong>${state.academy.nameAm}</strong>
+            </div>
+            <span class="badge ${rec.status === "Paid" ? "b-green" : "b-amber"}">${rec.status}</span>
+          </div>
+          <p style="margin:6px 0 12px; font-size:0.78rem; color:var(--muted);">Official Fee Receipt • ${rec.id}</p>
+          <div style="font-size:0.84rem; display:grid; gap:6px;">
+            <div><strong>Player:</strong> ${rec.playerName} (${rec.playerId})</div>
+            <div><strong>Category:</strong> ${rec.type}</div>
+            <div><strong>Amount:</strong> ${Number(rec.amount).toLocaleString()} ETB</div>
+            <div><strong>Method:</strong> ${rec.method} ${rec.ref ? `(Ref: ${rec.ref})` : ""}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById("idCardModal").classList.remove("hidden");
+    }
+
+    function copyModalSummary() {
+      if (!lastModalText) return;
+      navigator.clipboard?.writeText(lastModalText);
+      showToast(state.lang === "am" ? "ኮፒ ተደርጓል" : "Copied to clipboard");
+    }
+
+    function closeModal() {
+      document.getElementById("idCardModal").classList.add("hidden");
+    }
+
+    function stopCameraScanner() {
+      if (scannerTimer) {
+        clearInterval(scannerTimer);
+        scannerTimer = null;
+      }
+      if (scannerStream) {
+        scannerStream.getTracks().forEach((t) => t.stop());
+        scannerStream = null;
+      }
+      document.getElementById("cameraScannerBox").classList.add("hidden");
+    }
+
+    async function toggleCameraScanner() {
+      const box = document.getElementById("cameraScannerBox");
+      if (!box.classList.contains("hidden")) {
+        stopCameraScanner();
+        return;
+      }
+      if (!navigator.mediaDevices?.getUserMedia) {
+        showToast("Camera API not available — enter Player ID manually");
+        return;
+      }
+      try {
+        scannerStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        const video = document.getElementById("qrVideo");
+        video.srcObject = scannerStream;
+        box.classList.remove("hidden");
+        const hasDetector = "BarcodeDetector" in window;
+        const detector = hasDetector ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
+        document.getElementById("camStatusText").textContent = hasDetector
+          ? "Scanning QR code with camera..."
+          : "Camera active — point QR or type Player ID below.";
+
+        if (detector) {
+          scannerTimer = setInterval(async () => {
+            try {
+              const codes = await detector.detect(video);
+              if (codes.length > 0 && codes[0].rawValue) {
+                const raw = codes[0].rawValue.split("|")[0].trim();
+                document.getElementById("gateIdInput").value = raw;
+                stopCameraScanner();
+                verifyGateId(true);
+              }
+            } catch {}
+          }, 600);
+        }
+      } catch {
+        showToast("Could not access camera — enter Player ID manually");
+      }
+    }
+
+    function verifyGateId(markPresent) {
+      const code = document.getElementById("gateIdInput").value.trim().toUpperCase();
+      const box = document.getElementById("gateResultBox");
+      const p = state.players.find((x) => x.id.toUpperCase() === code || x.name.toUpperCase().includes(code));
+      box.classList.remove("hidden");
+
+      if (!code || !p) {
+        box.innerHTML = `<div class="alert-item danger" style="margin:0;">❌ መታወቂያው አልተገኘም (ID not found). ትክክለኛ ID ያስገቡ (ለምሳሌ NIB-101)።</div>`;
+        return;
+      }
+
+      if (markPresent) {
+        p.attendancePct = Math.min(100, p.attendancePct + 2);
+        p.consecutiveAbsences = 0;
+        queueIfOffline("gate_checkin", { playerId: p.id });
+        pushNotification(`Gate check-in recorded for ${p.name} (${p.id}).`);
+        saveState();
+        logAudit(`Gate Check-In: ${p.name} (${p.id})`);
+        renderAll();
+        showToast(`✅ ${p.name} ተገኝቷል ተመዝግቧል`);
+      }
+
+      box.innerHTML = `
+        <div class="alert-item info" style="margin:0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div><strong>✅ ${p.name} (${p.id})</strong> — ${p.ageGroup} • ${p.branch} • Health: ${p.med}</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openDigitalIdModal('${p.id}')">🪪 ካርድ እይ</button>
+        </div>
+      `;
+    }
+
+    function promoteAgeGroup(playerId) {
+      const order = ["U-10", "U-13", "U-15", "U-17", "Senior / Alumni"];
+      const p = state.players.find((x) => x.id === playerId);
+      if (!p) return;
+      const idx = order.indexOf(p.ageGroup);
+      if (idx === -1 || idx >= order.length - 1) {
+        showToast("Already at highest stage");
+        return;
+      }
+      const prev = p.ageGroup;
+      p.ageGroup = order[idx + 1];
+      pushNotification(`${p.name} (${p.id}) promoted from ${prev} to ${p.ageGroup}.`);
+      saveState();
+      logAudit(`Promoted ${p.name} (${p.id}): ${prev} -> ${p.ageGroup}`);
+      renderAll();
+      showToast(`⬆️ ${p.name} -> ${p.ageGroup}`);
+    }
+
+    function bumpStat(playerId, field, delta) {
+      const p = state.players.find((x) => x.id === playerId);
+      if (!p) return;
+      if (field === "rating") {
+        p.rating = Math.min(10, Math.max(1, Number((p.rating + delta).toFixed(1))));
+      } else {
+        p[field] = Math.max(0, (p[field] || 0) + delta);
+      }
+      saveState();
+      logAudit(`Updated ${field} for ${p.name}`);
+      renderPlayers();
+    }
+
+    function updatePlayerPhoto(playerId, input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const p = state.players.find((x) => x.id === playerId);
+        if (!p) return;
+        p.photo = reader.result;
+        saveState();
+        logAudit(`Updated photo for ${p.name}`);
+        renderPlayers();
+        showToast("የተጫዋች ፎቶ ተቀይሯል");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addPlayer(e) {
+      e.preventDefault();
+      const name = document.getElementById("pName").value.trim();
+      const dob = document.getElementById("pDob").value;
+      const ageGroup = document.getElementById("pAgeGroup").value;
+      const pos = document.getElementById("pPos").value;
+      const branch = document.getElementById("pBranch").value;
+      const phone = document.getElementById("pPhone").value.trim();
+      const med = document.getElementById("pMed").value.trim() || "Fit / ጤናማ";
+      const photoFile = document.getElementById("pPhoto").files?.[0];
+      const id = `NIB-${Math.floor(100 + Math.random() * 900)}`;
+
+      const finalize = (photoData) => {
+        const newPlayer = {
+          id,
+          name,
+          dob,
+          ageGroup,
+          pos,
+          branch,
+          phone,
+          med,
+          photo: photoData || "",
+          attendancePct: 100,
+          consecutiveAbsences: 0,
+          rating: 7.5,
+          goals: 0,
+          assists: 0,
+          matches: 0
+        };
+        state.players.unshift(newPlayer);
+        queueIfOffline("add_player", newPlayer);
+        pushNotification(`New player registered: ${name} (${id}, ${ageGroup}).`);
+        saveState();
+        logAudit(`Registered player ${name} (${id})`);
+        e.target.reset();
+        renderAll();
+        openDigitalIdModal(id);
+        showToast("ተጫዋች ተመዝግቧል & ዲጂታል ID ተዘጋጅቷል");
+      };
+
+      if (photoFile) {
+        const reader = new FileReader();
+        reader.onload = () => finalize(reader.result);
+        reader.readAsDataURL(photoFile);
+      } else {
+        finalize("");
+      }
+    }
+
+    function renderPlayers() {
+      const q = (document.getElementById("playerSearch")?.value || "").toLowerCase();
+      const isStaff = state.currentUser?.role !== "parent";
+      const isAdmin = state.currentUser?.role === "admin";
+      const list = visiblePlayers().filter(
+        (p) => p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)
+      );
+
+      document.getElementById("playerCardsGrid").innerHTML = list
+        .map((p) => {
+          const avatar = p.photo ? `<img src="${p.photo}" alt="${p.name}" />` : initials(p.name);
+          return `
+            <div class="player-card">
+              <div>
+                <div class="player-header-row">
+                  <div class="avatar-circle">${avatar}</div>
+                  <div>
+                    <div style="font-weight:800; font-size:0.9rem;">${p.name}</div>
+                    <div style="font-size:0.76rem; color:var(--muted);">${p.ageGroup} • ${p.pos} • ${p.branch}</div>
+                    <span class="id-pill" style="margin-top:4px;">${p.id}</span>
+                  </div>
+                </div>
+
+                <div class="stat-strip">
+                  <div class="stat-box"><strong>${p.rating}</strong>RTG</div>
+                  <div class="stat-box"><strong>${p.goals}</strong>GLS</div>
+                  <div class="stat-box"><strong>${p.assists}</strong>AST</div>
+                  <div class="stat-box"><strong>${p.attendancePct}%</strong>ATT</div>
+                </div>
+
+                <div style="margin-top:8px; font-size:0.77rem; color:var(--muted);">
+                  <div>📞 ${p.phone} • 🩺 ${p.med}</div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openDigitalIdModal('${p.id}')">🪪 ID ካርድ</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="openEmergencyCard('${p.id}')">🚑 Emergency</button>
+                ${
+                  isStaff
+                    ? `<button type="button" class="btn btn-secondary btn-sm" onclick="bumpStat('${p.id}','goals',1)">+1 Goal</button>
+                       <button type="button" class="btn btn-secondary btn-sm" onclick="bumpStat('${p.id}','rating',0.1)">+0.1 Rtg</button>
+                       <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                         📷 Photo
+                         <input type="file" accept="image/*" class="hidden" onchange="updatePlayerPhoto('${p.id}', this)" />
+                       </label>`
+                    : ""
+                }
+                ${
+                  isAdmin
+                    ? `<button type="button" class="btn btn-secondary btn-sm" onclick="promoteAgeGroup('${p.id}')">⬆️ Promote</button>`
+                    : ""
+                }
+              </div>
+            </div>`;
+        })
+        .join("");
+    }
+
+    function renderKPIs() {
+      const isAm = state.lang === "am";
+      const list = visiblePlayers();
+      const visibleIds = new Set(list.map((p) => p.id));
+      const relevantPayments = state.payments.filter((pay) => visibleIds.has(pay.playerId));
+      const paidTotal = relevantPayments.filter((p) => p.status === "Paid").reduce((s, p) => s + Number(p.amount || 0), 0);
+      const overdue = relevantPayments.filter((p) => p.status === "Overdue").length;
+      const avgAtt = list.length ? Math.round(list.reduce((s, p) => s + p.attendancePct, 0) / list.length) : 0;
+
+      const items = [
+        { label: isAm ? "ተጫዋቾች" : "Players", val: list.length, sub: isAm ? "ንቁ መዝገብ" : "Active profiles" },
+        { label: isAm ? "የመገኘት መጠን" : "Attendance", val: `${avgAtt}%`, sub: isAm ? "አማካይ መገኘት" : "Average rate" },
+        { label: isAm ? "የተከፈለ ክፍያ" : "Paid Fees", val: `${paidTotal.toLocaleString()} ETB`, sub: isAm ? "የተረጋገጠ ገቢ" : "Confirmed" },
+        { label: isAm ? "ያለፈባቸው ክፍያዎች" : "Overdue", val: overdue, sub: isAm ? "ክትትል የሚፈልጉ" : "Follow-up" }
+      ];
+
+      document.getElementById("kpiGrid").innerHTML = items
+        .map(
+          (k) => `
+          <div class="card">
+            <div class="kpi-label">${k.label}</div>
+            <div class="kpi-value">${k.val}</div>
+            <div class="kpi-sub">${k.sub}</div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderFinanceSummary() {
+      const visIds = new Set(visiblePlayers().map((p) => p.id));
+      const list = state.payments.filter((pay) => visIds.has(pay.playerId));
+      const paid = list.filter((p) => p.status === "Paid").reduce((s, p) => s + Number(p.amount || 0), 0);
+      const pending = list.filter((p) => p.status === "Pending").reduce((s, p) => s + Number(p.amount || 0), 0);
+      const overdue = list.filter((p) => p.status === "Overdue").reduce((s, p) => s + Number(p.amount || 0), 0);
+      const total = paid + pending + overdue;
+      const rate = total > 0 ? Math.round((paid / total) * 100) : 0;
+
+      const cards = [
+        { label: "Paid (ተከፍሏል)", val: `${paid.toLocaleString()} ETB`, sub: "Collected" },
+        { label: "Pending (በመጠባበቅ)", val: `${pending.toLocaleString()} ETB`, sub: "Upcoming" },
+        { label: "Overdue (ያለፈበት)", val: `${overdue.toLocaleString()} ETB`, sub: "Past due" },
+        { label: "Collection Rate", val: `${rate}%`, sub: `Total: ${total.toLocaleString()} ETB` }
+      ];
+
+      document.getElementById("financeSummaryGrid").innerHTML = cards
+        .map(
+          (c) => `
+          <div class="card">
+            <div class="kpi-label">${c.label}</div>
+            <div class="kpi-value">${c.val}</div>
+            <div class="kpi-sub">${c.sub}</div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderSmartAlerts() {
+      const alerts = [];
+      const vis = visiblePlayers();
+      const visIds = new Set(vis.map((p) => p.id));
+
+      vis.forEach((p) => {
+        if (p.consecutiveAbsences >= 3) {
+          alerts.push({ cls: "danger", text: `${p.name} (${p.id}) missed ${p.consecutiveAbsences} consecutive sessions.` });
+        }
+      });
+
+      state.payments
+        .filter((pay) => visIds.has(pay.playerId) && pay.status === "Overdue")
+        .forEach((pay) => {
+          alerts.push({ cls: "danger", text: `Overdue payment (${pay.amount} ETB) — ${pay.playerName} (${pay.id}).` });
+        });
+
+      alerts.push({ cls: "info", text: "Pitch & Weather Check: All academy pitches cleared and ready." });
+
+      document.getElementById("alertCountBadge").textContent = alerts.length;
+      document.getElementById("smartAlertsList").innerHTML = alerts
+        .map((a) => `<div class="alert-item ${a.cls}">${a.text}</div>`)
+        .join("");
+    }
+
+    function addAnnouncement(e) {
+      e.preventDefault();
+      const title = document.getElementById("annTitle").value.trim();
+      const target = document.getElementById("annTarget").value;
+      const body = document.getElementById("annBody").value.trim();
+      state.announcements.unshift({ title, target, body });
+      pushNotification(`Announcement (${target}): ${title}`);
+      saveState();
+      logAudit(`Announcement posted: ${title}`);
+      e.target.reset();
+      renderAnnouncements();
+      renderTopBadges();
+      showToast("ማስታወቂያ ተልኳል");
+    }
+
+    function renderAnnouncements() {
+      document.getElementById("announcementsList").innerHTML = state.announcements
+        .map(
+          (a) => `
+          <div style="border-bottom:1px solid var(--border); padding:8px 0;">
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <strong style="font-size:0.85rem;">${a.title}</strong>
+              <span class="badge b-blue">${a.target}</span>
+            </div>
+            <p style="margin:3px 0 0; font-size:0.8rem; color:var(--muted);">${a.body}</p>
+          </div>`
+        )
+        .join("");
+    }
+
+    function addSchedule(e) {
+      e.preventDefault();
+      state.schedules.unshift({
+        title: document.getElementById("schTitle").value.trim(),
+        team: document.getElementById("schTeam").value,
+        time: document.getElementById("schTime").value.trim(),
+        branch: document.getElementById("schBranch").value
+      });
+      saveState();
+      logAudit("Added training schedule");
+      e.target.reset();
+      renderSchedule();
+      showToast("መርሃ ግብር ተጨምሯል");
+    }
+
+    function renderSchedule() {
+      const list = state.branch === "ALL" ? state.schedules : state.schedules.filter((s) => s.branch === state.branch);
+      document.getElementById("scheduleTableBody").innerHTML = list
+        .map((s) => `<tr><td><strong>${s.title}</strong></td><td><span class="badge b-blue">${s.team}</span></td><td>${s.time}</td><td>${s.branch}</td></tr>`)
+        .join("");
+    }
+
+    function markAttendance(playerId, present) {
+      const p = state.players.find((x) => x.id === playerId);
+      if (!p) return;
+      if (present) {
+        p.attendancePct = Math.min(100, p.attendancePct + 2);
+        p.consecutiveAbsences = 0;
+      } else {
+        p.attendancePct = Math.max(0, p.attendancePct - 4);
+        p.consecutiveAbsences += 1;
+      }
+      queueIfOffline("attendance", { playerId, present });
+      pushNotification(`Attendance marked for ${p.name}: ${present ? "Present" : "Absent"}.`);
+      saveState();
+      logAudit(`Attendance: ${p.name} -> ${present ? "Present" : "Absent"}`);
+      renderAll();
+      showToast(present ? "ተገኝቷል ተመዝግቧል" : "አልተገኘም ተመዝግቧል");
+    }
+
+    function renderAttendance() {
+      const isParent = state.currentUser?.role === "parent";
+      document.getElementById("attendanceTableBody").innerHTML = visiblePlayers()
+        .map(
+          (p) => `
+          <tr>
+            <td>${p.name}</td>
+            <td>${p.ageGroup}</td>
+            <td><span class="badge b-green">${p.attendancePct}%</span></td>
+            ${
+              isParent
+                ? ""
+                : `<td style="display:flex; gap:5px;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="markAttendance('${p.id}', true)">Present</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="markAttendance('${p.id}', false)">Absent</button>
+                  </td>`
+            }
+          </tr>`
+        )
+        .join("");
+    }
+
+    function addPayment(e) {
+      e.preventDefault();
+      const pl = state.players.find((x) => x.id === document.getElementById("payPlayer").value);
+      if (!pl) return;
+      const rec = {
+        id: `RCP-${Math.floor(5000 + Math.random() * 4999)}`,
+        playerId: pl.id,
+        playerName: pl.name,
+        type: document.getElementById("payType").value,
+        amount: Number(document.getElementById("payAmount").value || 0),
+        method: document.getElementById("payMethod").value,
+        ref: document.getElementById("payRef").value.trim(),
+        status: document.getElementById("payStatus").value
+      };
+      state.payments.unshift(rec);
+      pushNotification(`Payment ${rec.id} (${rec.amount} ETB, ${rec.status}) recorded for ${pl.name}.`);
+      saveState();
+      logAudit(`Recorded payment ${rec.id} for ${pl.name}`);
+      e.target.reset();
+      renderAll();
+      openReceiptModal(rec);
+      showToast("ክፍያ እና ደረሰኝ ተዘጋጅቷል");
+    }
+
+    function renderPayments() {
+      const visIds = new Set(visiblePlayers().map((p) => p.id));
+      const list = state.payments.filter((pay) => visIds.has(pay.playerId));
+      document.getElementById("paymentTableBody").innerHTML = list
+        .map((p) => {
+          const cls = p.status === "Paid" ? "b-green" : p.status === "Overdue" ? "b-red" : "b-amber";
+          return `
+            <tr>
+              <td><code>${p.id}</code></td>
+              <td>${p.playerName}</td>
+              <td>${p.type}</td>
+              <td>${Number(p.amount).toLocaleString()} ETB</td>
+              <td>${p.method}${p.ref ? ` (${p.ref})` : ""}</td>
+              <td><span class="badge ${cls}">${p.status}</span></td>
+              <td><button type="button" class="btn btn-secondary btn-sm" onclick='openReceiptModal(${JSON.stringify(p)})'>🧾 View</button></td>
+            </tr>`;
+        })
+        .join("");
+    }
+
+    function addIdp(e) {
+      e.preventDefault();
+      const pl = state.players.find((x) => x.id === document.getElementById("idpPlayer").value);
+      if (!pl) return;
+      state.idps.unshift({
+        playerId: pl.id,
+        playerName: pl.name,
+        goal: document.getElementById("idpGoal").value.trim(),
+        progress: Number(document.getElementById("idpProgress").value || 0)
+      });
+      saveState();
+      logAudit(`Updated IDP for ${pl.name}`);
+      e.target.reset();
+      renderDevelopment();
+    }
+
+    function addDrill(e) {
+      e.preventDefault();
+      state.drills.unshift({
+        name: document.getElementById("drillName").value.trim(),
+        mins: Number(document.getElementById("drillMins").value || 15),
+        focus: document.getElementById("drillFocus").value.trim()
+      });
+      saveState();
+      e.target.reset();
+      renderDevelopment();
+    }
+
+    function renderDevelopment() {
+      const visIds = new Set(visiblePlayers().map((p) => p.id));
+      const idps = state.idps.filter((i) => !i.playerId || visIds.has(i.playerId));
+      document.getElementById("idpList").innerHTML = idps
+        .map(
+          (i) => `
+          <div style="padding:8px 0; border-bottom:1px solid var(--border); font-size:0.82rem;">
+            <div style="display:flex; justify-content:space-between;"><strong>${i.playerName}</strong><span class="badge b-green">${i.progress}%</span></div>
+            <div style="color:var(--muted);">${i.goal}</div>
+          </div>`
+        )
+        .join("");
+
+      document.getElementById("drillList").innerHTML = state.drills
+        .map((d) => `<li style="margin-bottom:6px;"><strong>${d.name}</strong> (${d.mins} min) — ${d.focus}</li>`)
+        .join("");
+    }
+
+    function addMatchEvent(e) {
+      e.preventDefault();
+      const min = Number(document.getElementById("evMin").value || 1);
+      const type = document.getElementById("evType").value;
+      const detail = document.getElementById("evDetail").value.trim();
+      if (type.includes("New Ibex") && type.includes("Goal")) state.matchScore.home += 1;
+      if (type.includes("Opponent") && type.includes("Goal")) state.matchScore.away += 1;
+      state.matchEvents.unshift({ min, type, detail });
+      saveState();
+      logAudit(`Match event (${min}'): ${type}`);
+      e.target.reset();
+      renderMatches();
+    }
+
+    function renderMatches() {
+      document.getElementById("liveScoreBadge").textContent =
+        `${state.academy.crest} ${state.matchScore.home} - ${state.matchScore.away} ${state.matchScore.opponent}`;
+      document.getElementById("matchEventsList").innerHTML = state.matchEvents
+        .map((ev) => `<div style="padding:6px 0; border-bottom:1px solid var(--border); font-size:0.82rem;"><span class="badge b-green">${ev.min}'</span> <strong>${ev.type}</strong> — ${ev.detail}</div>`)
+        .join("");
+    }
+
+    function addMeeting(e) {
+      e.preventDefault();
+      state.meetings.unshift({
+        parent: document.getElementById("mtgParent").value.trim(),
+        slot: document.getElementById("mtgSlot").value.trim(),
+        topic: document.getElementById("mtgTopic").value.trim()
+      });
+      saveState();
+      logAudit("Scheduled parent-coach meeting");
+      e.target.reset();
+      renderMeetings();
+      showToast("ቀጠሮ ተይዟል");
+    }
+
+    function renderMeetings() {
+      document.getElementById("meetingList").innerHTML = state.meetings
+        .map((m) => `<li style="margin-bottom:6px;"><strong>${m.parent}</strong> (${m.slot}) — ${m.topic}</li>`)
+        .join("");
+    }
+
+    function handleLogoUpload(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.academy.customLogoData = reader.result;
+        saveState();
+        logAudit("Uploaded custom academy crest image");
+        syncUI();
+        showToast("የሎጎ ምስል ተቀይሯል");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDefaultCrest() {
+      state.academy.customLogoData = "";
+      saveState();
+      logAudit("Restored NEW IBEX FOOTBALL CLUB default crest");
+      syncUI();
+      showToast("መደበኛው ሎጎ ተመልሷል");
+    }
+
+    function saveAcademySettings(e) {
+      e.preventDefault();
+      state.academy.nameAm = document.getElementById("setNameAm").value.trim();
+      state.academy.nameEn = document.getElementById("setNameEn").value.trim();
+      state.academy.crest = document.getElementById("setCrest").value.trim().toUpperCase();
+      state.academy.branches = document
+        .getElementById("setBranches")
+        .value.split(",")
+        .map((b) => b.trim())
+        .filter(Boolean);
+      state.academy.cloudProvider = document.getElementById("setCloudProvider").value;
+      state.academy.cloudUrl = document.getElementById("setCloudUrl").value.trim();
+      saveState();
+      logAudit("Updated academy & cloud DB settings");
+      syncUI();
+      renderAll();
+      showToast("ቅንብሮች ተቀምጠዋል");
+    }
+
+    function addUserAccount(e) {
+      e.preventDefault();
+      const name = document.getElementById("usrName").value.trim();
+      const email = document.getElementById("usrEmail").value.trim();
+      const role = document.getElementById("usrRole").value;
+      const linkedPlayerId = role === "parent" ? document.getElementById("usrLinkedPlayer").value : "";
+      const pin = document.getElementById("usrPin").value.trim() || "1234";
+
+      state.users.push({
+        id: `u-${Date.now()}`,
+        name,
+        email,
+        phone: email,
+        role,
+        linkedPlayerId,
+        pin,
+        active: true
+      });
+      saveState();
+      logAudit(`Created user account: ${name} (${role})`);
+      e.target.reset();
+      renderUsers();
+      showToast("መለያ ተፈጥሯል");
+    }
+
+    function resetUserPin(userId) {
+      const nextPin = prompt("New 4-digit PIN:", "1234");
+      if (!nextPin) return;
+      const u = state.users.find((x) => x.id === userId);
+      if (!u) return;
+      u.pin = nextPin.trim();
+      saveState();
+      logAudit(`Reset PIN for ${u.name}`);
+      renderUsers();
+      showToast("PIN updated");
+    }
+
+    function toggleUserActive(userId) {
+      const u = state.users.find((x) => x.id === userId);
+      if (!u || u.id === state.currentUser?.id) return;
+      u.active = !u.active;
+      saveState();
+      logAudit(`Toggled status for ${u.name}: ${u.active ? "Active" : "Disabled"}`);
+      renderUsers();
+    }
+
+    function renderUsers() {
+      document.getElementById("userAccountsList").innerHTML = state.users
+        .map(
+          (u) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--border); font-size:0.8rem; flex-wrap:wrap;">
+            <div>
+              <strong>${u.name}</strong> • <span class="badge b-blue">${u.role}</span> • PIN: <code>${u.pin}</code>
+              ${u.linkedPlayerId ? `<span class="badge b-green">${u.linkedPlayerId}</span>` : ""}
+              ${u.active === false ? `<span class="badge b-red">Disabled</span>` : ""}
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetUserPin('${u.id}')">🔑 Reset PIN</button>
+              ${
+                u.id !== state.currentUser?.id
+                  ? `<button type="button" class="btn btn-secondary btn-sm" onclick="toggleUserActive('${u.id}')">${u.active === false ? "Enable" : "Disable"}</button>`
+                  : ""
+              }
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function clearDemoData() {
+      state.players = [];
+      state.payments = [];
+      state.schedules = [];
+      state.idps = [];
+      state.matchEvents = [];
+      state.meetings = [];
+      saveState();
+      logAudit("Cleared demo data for fresh onboarding");
+      renderAll();
+      showToast("የናሙና መረጃ ጸድቷል");
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "new-ibex-academy-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      logAudit("Exported JSON backup");
+    }
+
+    function syncSelects() {
+      const branches = state.academy.branches;
+      document.getElementById("branchFilter").innerHTML =
+        `<option value="ALL">ሁሉም ቅርንጫፎች (All)</option>` + branches.map((b) => `<option value="${b}">${b}</option>`).join("");
+      document.getElementById("branchFilter").value = state.branch;
+
+      const branchOptions = branches.map((b) => `<option value="${b}">${b}</option>`).join("");
+      document.getElementById("pBranch").innerHTML = branchOptions;
+      document.getElementById("schBranch").innerHTML = branchOptions;
+
+      const playerOpts = state.players.map((p) => `<option value="${p.id}">${p.name} (${p.id})</option>`).join("");
+      document.getElementById("payPlayer").innerHTML = playerOpts;
+      document.getElementById("idpPlayer").innerHTML = playerOpts;
+      document.getElementById("usrLinkedPlayer").innerHTML = playerOpts;
+
+      document.getElementById("setNameAm").value = state.academy.nameAm;
+      document.getElementById("setNameEn").value = state.academy.nameEn;
+      document.getElementById("setCrest").value = state.academy.crest;
+      document.getElementById("setBranches").value = branches.join(", ");
+      document.getElementById("setCloudProvider").value = state.academy.cloudProvider || "local";
+      document.getElementById("setCloudUrl").value = state.academy.cloudUrl || "";
+    }
+
+    function renderAll() {
+      renderTopBadges();
+      syncSelects();
+      renderKPIs();
+      renderFinanceSummary();
+      renderSmartAlerts();
+      renderAnnouncements();
+      renderPlayers();
+      renderSchedule();
+      renderAttendance();
+      renderPayments();
+      renderDevelopment();
+      renderMatches();
+      renderMeetings();
+      renderUsers();
+      document.getElementById("auditList").innerHTML = state.auditLog.map((l) => `<li style="margin-bottom:4px;">${l}</li>`).join("");
+    }
+
+    syncUI();
+    if (state.currentUser) renderAll();
+  </script>
+</body>
+</html>
